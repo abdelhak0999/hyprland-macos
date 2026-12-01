@@ -1,0 +1,6 @@
+/* Music source menu — Spotlight look */
+@import "~/.config/rofi/config-compact.rasi"
+
+window   { width: 460px; }
+entry    { placeholder: "Choose Music Source"; }
+listview { lines: 3; }

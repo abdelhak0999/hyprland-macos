@@ -1,0 +1,27 @@
+/* Notification centre — Light */
+:root {
+  --cc-bg: rgba(246, 246, 246, 0.70);
+  --noti-border-color: rgba(0, 0, 0, 0.08);
+  --noti-bg: 250, 250, 250;
+  --noti-bg-alpha: 0.80;
+  --noti-bg-darker: rgba(0, 0, 0, 0.04);
+  --noti-bg-hover: rgba(235, 235, 237, 0.92);
+  --noti-bg-focus: rgba(235, 235, 237, 0.92);
+  --noti-close-bg: rgba(0, 0, 0, 0.08);
+  --noti-close-bg-hover: rgba(0, 0, 0, 0.16);
+  --text-color: #1d1d1f;
+  --text-color-disabled: rgba(0, 0, 0, 0.40);
+  --text-secondary: rgba(0, 0, 0, 0.50);
+  --text-body: rgba(0, 0, 0, 0.80);
+  --widget-bg: rgba(0, 0, 0, 0.06);
+  --tile-bg: rgba(0, 0, 0, 0.07);
+  --tile-hover: rgba(0, 0, 0, 0.14);
+  --pill-bg: rgba(0, 0, 0, 0.08);
+  --track: rgba(0, 0, 0, 0.18);
+  --track-fill: #ffffff;
+  --switch-off: rgba(0, 0, 0, 0.14);
+  --bg-selected: #007aff;
+  --blue: #007aff;
+  --red: rgba(255, 59, 48, 0.85);
+  --purple: #af52de;
+}

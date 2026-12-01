@@ -1,0 +1,32 @@
+# Track only desktop-environment configs; everything else in ~/.config is ignored.
+/*
+!/.gitignore
+!/hypr/
+!/waybar/
+!/rofi/
+!/kitty/
+!/swaync/
+!/wlogout/
+!/qt6ct/
+!/gtk-3.0/
+!/gtk-4.0/
+!/fontconfig/
+!/bashrc/
+!/waycorner/
+!/nwg-dock-hyprland/
+!/Kvantum/
+!/swayosd/
+# Backup copies
+*.bak
+*.bak-*
+*.backup.*
+# private / generated
+gtk-3.0/bookmarks
+desktop-macos-plan.md
+__pycache__/
+*.pyc
+# private / generated
+gtk-3.0/bookmarks
+desktop-macos-plan.md
+__pycache__/
+*.pyc

@@ -1,0 +1,117 @@
+/* Clean solid bar — one accent colour, no separators */
+
+@define-color bg      #101116;
+@define-color surface #1a1c24;
+@define-color line    #23262f;
+@define-color fg      #c9ccd6;
+@define-color dim     #5c6070;
+@define-color accent  #8fb4ff;
+@define-color warn    #f0b86e;
+@define-color crit    #f07178;
+
+* {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 13px;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+window#waybar {
+    background: @bg;
+    color: @fg;
+    border-bottom: 1px solid @line;
+}
+
+tooltip {
+    background: @surface;
+    border: 1px solid @line;
+    border-radius: 8px;
+}
+tooltip label {
+    color: @fg;
+    padding: 4px 6px;
+}
+
+/* Workspaces */
+#workspaces {
+    margin-left: 6px;
+}
+#workspaces button {
+    padding: 0 9px;
+    color: @dim;
+    background: transparent;
+}
+#workspaces button:hover {
+    color: @fg;
+    background: @surface;
+}
+#workspaces button.active {
+    color: @accent;
+    box-shadow: inset 0 -2px @accent;
+}
+#workspaces button.urgent {
+    color: @crit;
+}
+
+/* Clock */
+#clock {
+    color: @fg;
+    font-weight: 600;
+}
+
+/* Right side */
+#tray,
+#custom-stats,
+#idle_inhibitor,
+#network,
+#bluetooth,
+#pulseaudio,
+#battery,
+#custom-swaync,
+#custom-power {
+    padding: 0 10px;
+    color: @fg;
+}
+
+#custom-stats:hover,
+#idle_inhibitor:hover,
+#network:hover,
+#bluetooth:hover,
+#pulseaudio:hover,
+#custom-swaync:hover {
+    background: @surface;
+}
+
+#custom-stats.hot              { color: @warn; }
+#idle_inhibitor.deactivated    { color: @dim; }
+#idle_inhibitor.activated      { color: @accent; }
+#network.disconnected          { color: @dim; }
+#bluetooth.off,
+#bluetooth.disabled            { color: @dim; }
+#bluetooth.connected           { color: @accent; }
+#pulseaudio.muted              { color: @dim; }
+#custom-swaync.notification,
+#custom-swaync.inhibited-notification { color: @accent; }
+#custom-swaync.dnd-none,
+#custom-swaync.dnd-notification,
+#custom-swaync.dnd-inhibited-none,
+#custom-swaync.dnd-inhibited-notification { color: @dim; }
+
+#battery.charging,
+#battery.plugged               { color: @accent; }
+#battery.warning:not(.charging)  { color: @warn; }
+#battery.critical:not(.charging) { color: @crit; }
+
+#custom-power {
+    padding-right: 14px;
+}
+#custom-power:hover {
+    color: @crit;
+}
+
+#tray > .needs-attention {
+    color: @crit;
+}

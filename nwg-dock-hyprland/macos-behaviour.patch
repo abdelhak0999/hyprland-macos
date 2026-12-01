@@ -1,0 +1,215 @@
+diff --git a/hypr.go b/hypr.go
+index e3cb52f..1b76429 100644
+--- a/hypr.go
++++ b/hypr.go
+@@ -92,6 +92,7 @@ type client struct {
+ 	FullscreenMode int           `json:"fullscreenMode"`
+ 	FakeFullscreen bool          `json:"fakeFullscreen"`
+ 	Grouped        []interface{} `json:"grouped"`
++	FocusHistoryID int           `json:"focusHistoryID"`
+ 	Swallowing     interface{}   `json:"swallowing"`
+ }
+ 
+@@ -227,3 +228,22 @@ func moveWindowToDesk(address string, desk int) {
+ 	legacy := fmt.Sprintf("dispatch movetodesk %d,address:%s", desk, address)
+ 	dispatch(lua, legacy)
+ }
++
++// --- macOS behaviour helpers (local patch) ---
++
++// mostRecent returns the app window that was focused most recently.
++func mostRecent(instances []client) client {
++	best := instances[0]
++	for _, c := range instances[1:] {
++		if c.FocusHistoryID >= 0 && (best.FocusHistoryID < 0 || c.FocusHistoryID < best.FocusHistoryID) {
++			best = c
++		}
++	}
++	return best
++}
++
++// minimizeWindow sends a window to special:minimized (restored by MinimizeRestore.py on focus).
++func minimizeWindow(address string) {
++	cmd := fmt.Sprintf("dispatch movetoworkspacesilent special:minimized,address:%s", address)
++	dispatch(cmd, cmd)
++}
+diff --git a/tools.go b/tools.go
+index 0df5f35..ddefe16 100644
+--- a/tools.go
++++ b/tools.go
+@@ -98,7 +98,12 @@ func pinnedButton(ID string, position *string) *gtk.Box {
+ 
+ func pinnedMenuContext(taskID string) gtk.Menu {
+ 	menu := gtk.NewMenu()
+-	menuItem := gtk.NewMenuItemWithLabel("Unpin")
++	open := gtk.NewMenuItemWithLabel("Open")
++	open.Connect("activate", func() { launch(taskID) })
++	menu.Append(open)
++	sep := gtk.NewSeparatorMenuItem()
++	menu.Append(&sep.MenuItem)
++	menuItem := gtk.NewMenuItemWithLabel("Remove from Dock")
+ 	menuItem.Connect("activate", func() {
+ 		unpinTask(taskID)
+ 	})
+@@ -278,8 +283,8 @@ func taskButton(t client, instances []client, position *string) *gtk.Box {
+ 		button.Connect("button-release-event", func(btn *gtk.Button, e *gdk.Event) bool {
+ 			btnEvent := e.AsButton()
+ 			if btnEvent.Button() == 1 {
+-				menu := clientMenu(t.Class, instances)
+-				menu.PopupAtWidget(button, widgetAnchor, menuAnchor, nil)
++				// macOS: clicking a running app brings its most recent window to the front
++				focusWindow(mostRecent(instances).Address)
+ 				return true
+ 			} else if btnEvent.Button() == 2 {
+ 				launch(t.Class)
+@@ -328,109 +333,65 @@ func clientMenu(class string, instances []client) gtk.Menu {
+ }
+ 
+ func clientMenuContext(class string, instances []client) gtk.Menu {
++	// macOS Dock menu: window list, New Window, Hide, Keep in Dock / Remove from Dock, Quit
+ 	menu := gtk.NewMenu()
+-	virtualDesktopsLoaded := isPluginLoaded("virtual-desktops")
+ 
+-	iconName, err := getIcon(class)
+-	if err != nil {
+-		log.Warnf("%s %s", err, class)
+-	}
+ 	for _, instance := range instances {
+-		menuItem := gtk.NewMenuItem()
+-		hbox := gtk.NewBox(gtk.OrientationHorizontal, 6)
+-		image := gtk.NewImageFromIconName(iconName, int(gtk.IconSizeMenu))
+-		hbox.PackStart(image, false, false, 0)
+-		title := instance.Title
+-
+-		if len(title) > 25 {
+-			title = title[:25]
++		title := []rune(instance.Title)
++		if len(title) > 40 {
++			title = append(title[:39], '…')
+ 		}
+-
+-		label := gtk.NewLabel(fmt.Sprintf("%s (%v)", title, instance.Workspace.Name))
+-		hbox.PackStart(label, false, false, 0)
+-		menuItem.Add(hbox)
+-		menu.Append(menuItem)
+-		submenu := gtk.NewMenu()
+-
+-		a := instance.Address
+-
+-		subitem := gtk.NewMenuItemWithLabel("closewindow")
+-		submenu.Append(subitem)
+-		subitem.Connect("activate", func() {
+-			closeWindow(a)
+-		})
+-
+-		subitem = gtk.NewMenuItemWithLabel("togglefloating")
+-		submenu.Append(subitem)
+-		subitem.Connect("activate", func() {
+-			toggleFloatingWindow(a)
+-			focusWindow(a)
+-		})
+-
+-		subitem = gtk.NewMenuItemWithLabel("fullscreen")
+-		submenu.Append(subitem)
+-		subitem.Connect("activate", func() {
+-			toggleFullscreenWindow(a)
+-			focusWindow(a)
+-		})
+-
+-		s := gtk.NewSeparatorMenuItem()
+-		submenu.Append(&s.MenuItem)
+-
+-		for i := 1; i < int(*numWS)+1; i++ {
+-			label := fmt.Sprintf("-> WS %v", i)
+-			if virtualDesktopsLoaded {
+-				label = fmt.Sprintf("-> VD %v", i)
+-			}
+-			
+-			subItem := gtk.NewMenuItemWithLabel(label)
+-			target := i
+-			subItem.Connect("activate", func() {
+-				if virtualDesktopsLoaded {
+-					moveWindowToDesk(a, target)
+-				} else {
+-					moveWindowToWorkspace(a, target)
+-				}
+-			})
+-			submenu.Append(subItem)
++		where := ""
++		if instance.Workspace.Name == "special:minimized" {
++			where = "  (minimised)"
++		} else if instance.Workspace.Id > 0 {
++			where = fmt.Sprintf("  (Desktop %d)", instance.Workspace.Id)
+ 		}
+-
+-		menuItem.SetSubmenu(submenu)
++		a := instance.Address
++		item := gtk.NewMenuItemWithLabel(string(title) + where)
++		item.Connect("activate", func() { focusWindow(a) })
++		menu.Append(item)
+ 	}
+-	separator := gtk.NewSeparatorMenuItem()
+-	menu.Append(&separator.MenuItem)
+ 
+-	item := gtk.NewMenuItemWithLabel("New window")
+-	item.Connect("activate", func() {
+-		launch(class)
+-	})
+-	menu.Append(item)
++	sep := gtk.NewSeparatorMenuItem()
++	menu.Append(&sep.MenuItem)
++
++	newWin := gtk.NewMenuItemWithLabel("New Window")
++	newWin.Connect("activate", func() { launch(class) })
++	menu.Append(newWin)
+ 
+-	closeAllWindows := gtk.NewMenuItem()
+-	closeAllWindows.SetLabel("Close all windows")
+-	closeAllWindows.Connect("activate", func() {
++	hide := gtk.NewMenuItemWithLabel("Hide")
++	hide.Connect("activate", func() {
+ 		for _, instance := range instances {
+-			closeWindow(instance.Address)
++			minimizeWindow(instance.Address)
+ 		}
+ 	})
+-	menu.Append(closeAllWindows)
++	menu.Append(hide)
++
++	sep2 := gtk.NewSeparatorMenuItem()
++	menu.Append(&sep2.MenuItem)
+ 
+ 	pinItem := gtk.NewMenuItem()
+ 	if !inPinned(class) {
+-		pinItem.SetLabel("Pin")
+-		pinItem.Connect("activate", func() {
+-			log.Infof("pin %s", class)
+-			pinTask(class)
+-		})
++		pinItem.SetLabel("Keep in Dock")
++		pinItem.Connect("activate", func() { pinTask(class) })
+ 	} else {
+-		pinItem.SetLabel("Unpin")
+-		pinItem.Connect("activate", func() {
+-			log.Infof("unpin %s", class)
+-			unpinTask(class)
+-		})
++		pinItem.SetLabel("Remove from Dock")
++		pinItem.Connect("activate", func() { unpinTask(class) })
+ 	}
+ 	menu.Append(pinItem)
+ 
++	sep3 := gtk.NewSeparatorMenuItem()
++	menu.Append(&sep3.MenuItem)
++
++	quit := gtk.NewMenuItemWithLabel("Quit")
++	quit.Connect("activate", func() {
++		for _, instance := range instances {
++			closeWindow(instance.Address)
++		}
++	})
++	menu.Append(quit)
++
+ 	menu.ShowAll()
+ 	return *menu
+ }

@@ -1,0 +1,12 @@
+/* macOS menu bar — Dark */
+@define-color bar_bg     rgba(28, 28, 32, 0.42);
+@define-color fg         #ffffff;
+@define-color fg_dim     rgba(255, 255, 255, 0.55);
+@define-color hover      rgba(255, 255, 255, 0.16);
+@define-color tip_bg     rgba(35, 35, 39, 0.94);
+@define-color tip_border rgba(255, 255, 255, 0.10);
+@define-color blue       #0a84ff;
+@define-color green      #30d158;
+@define-color orange     #ff9f0a;
+@define-color red        #ff453a;
+@define-color purple     #bf5af2;

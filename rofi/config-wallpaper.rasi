@@ -1,0 +1,13 @@
+/* Wallpaper picker — macOS-style grid */
+@import "~/.config/rofi/config.rasi"
+
+configuration { modi: "drun"; }
+window   { width: 60%; }
+entry    { placeholder: "Choose Wallpaper"; }
+listview { columns: 4; lines: 3; spacing: 10px; }
+element  { orientation: vertical; padding: 8px; spacing: 6px; border-radius: 16px; }
+element-icon { size: 20%; }
+element-text { font: "Inter Medium 11"; vertical-align: 0.5; horizontal-align: 0.5; }
+inputbar {
+  children: [ "textbox-search", "entry" ];
+}

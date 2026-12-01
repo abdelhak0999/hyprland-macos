@@ -1,0 +1,13 @@
+/* Spotlight / menus — Dark */
+* {
+    glass:      #1c1c1fc7;
+    menu-bg:    #232327e0;
+    switch-bg:  #232327c7;
+    field:      #ffffff14;
+    edge:       #ffffff17;
+    text:       #ffffff;
+    text2:      #ffffff8c;
+    hover:      #ffffff26;
+    blue:       #0a84ff;
+    sel-text:   #ffffff;
+}

@@ -1,0 +1,67 @@
+/* macOS-style dropdown menu (menu bar logo). Standalone: does not import config.rasi. */
+@import "~/.config/rofi/colors.rasi"
+
+configuration {
+    show-icons:        false;
+    hover-select:      true;
+    me-select-entry:   "";
+    me-accept-entry:   "MousePrimary";
+}
+
+* {
+    font:              "Inter Medium 12";
+    background-color:  transparent;
+    text-color:        @text;
+}
+
+window {
+    location:          north west;
+    anchor:            north west;
+    x-offset:          8px;
+    y-offset:          32px;
+    width:             260px;
+    border:            1px;
+    border-color:      @edge;
+    border-radius:     12px;
+    background-color:  @menu-bg;
+}
+
+mainbox {
+    padding:           6px;
+    children:          [ "message", "listview" ];
+}
+
+message {
+    padding:           4px 10px 8px 10px;
+    border:            0 0 1px 0;
+    border-color:      @edge;
+    margin:            0 0 4px 0;
+}
+textbox {
+    text-color:        @text2;
+    font:              "Inter Medium 10.5";
+}
+
+listview {
+    lines:             9;
+    dynamic:           true;
+    fixed-height:      false;
+    scrollbar:         false;
+    spacing:           0;
+}
+
+element {
+    padding:           5px 10px;
+    border-radius:     6px;
+}
+element normal.normal,
+element alternate.normal {
+    background-color:  transparent;
+}
+element selected.normal {
+    background-color:  @blue;
+    text-color:        @sel-text;
+}
+element-text {
+    vertical-align:    0.5;
+}

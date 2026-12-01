@@ -1,0 +1,8 @@
+/* Calculator — Spotlight look (inherits ios.rasi via config.rasi) */
+@import "~/.config/rofi/config.rasi"
+
+window { width: 520px; }
+entry  { placeholder: "Calculate"; }
+inputbar {
+  children: [ "textbox-search", "entry" ];
+}

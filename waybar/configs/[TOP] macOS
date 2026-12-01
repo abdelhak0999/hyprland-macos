@@ -1,0 +1,113 @@
+// ### macOS menu bar — logo menu + active app left, status + date/time right ### //
+{
+    "layer": "top",
+    "position": "top",
+    "height": 28,
+    "spacing": 0,
+    "exclusive": true,
+    "margin-top": 0,
+    "margin-left": 0,
+    "margin-right": 0,
+
+    "modules-left": ["custom/logo", "custom/appname"],
+    "modules-center": [],
+    "modules-right": [
+        "tray",
+        "custom/stats",
+        "idle_inhibitor",
+        "bluetooth",
+        "pulseaudio",
+        "battery",
+        "custom/controlcenter",
+        "custom/clock"
+    ],
+
+    // Ubuntu logo opens the macOS-style system menu
+    "custom/logo": {
+        "format": "",
+        "tooltip": false,
+        "on-click": "~/.config/waybar/scripts/system-menu.sh"
+    },
+
+    // Bold name of the focused app
+    "custom/appname": {
+        "exec": "python3 -I ~/.config/waybar/scripts/appname.py",
+        "return-type": "json",
+        "restart-interval": 2
+    },
+
+    "tray": { "icon-size": 15, "spacing": 12 },
+
+    "custom/stats": {
+        "exec": "~/.config/waybar/scripts/stats.sh",
+        "return-type": "json",
+        "interval": 5,
+        "on-click": "kitty -e btop"
+    },
+
+    "idle_inhibitor": {
+        "format": "{icon}",
+        "format-icons": { "activated": "", "deactivated": "" },
+        "tooltip-format-activated": "Staying awake (click to allow sleep)",
+        "tooltip-format-deactivated": "Normal sleep (click to stay awake)"
+    },
+
+    "bluetooth": {
+        "format": "",
+        "format-disabled": "",
+        "format-off": "",
+        "format-connected": "",
+        "tooltip-format-connected": "{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}",
+        "on-click": "blueman-manager"
+    },
+
+    "pulseaudio": {
+        "format": "{icon}",
+        "format-muted": "",
+        "format-icons": { "default": ["", "", ""] },
+        "tooltip-format": "Volume {volume}%",
+        "scroll-step": 5,
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "on-click-right": "pavucontrol"
+    },
+
+    "battery": {
+        "states": { "warning": 20, "critical": 10 },
+        "format": "{capacity}%  {icon}",
+        "format-charging": "{capacity}%  ",
+        "format-plugged": "{capacity}%  ",
+        "format-icons": ["", "", "", "", ""],
+        "tooltip-format": "{timeTo}"
+    },
+
+    // Control Centre: opens swaync; moon when Do Not Disturb (Focus) is on
+    "custom/controlcenter": {
+        "format": "{icon}",
+        "format-icons": {
+            "notification": "",
+            "none": "",
+            "dnd-notification": "",
+            "dnd-none": "",
+            "inhibited-notification": "",
+            "inhibited-none": "",
+            "dnd-inhibited-notification": "",
+            "dnd-inhibited-none": ""
+        },
+        "tooltip-format": "Control Centre",
+        "return-type": "json",
+        "exec-if": "which swaync-client",
+        "exec": "swaync-client -swb",
+        "on-click": "sleep 0.1 && swaync-client -t -sw",
+        "on-click-right": "swaync-client -d -sw",
+        "escape": true
+    },
+
+    // "Tue 1 Dec  9:18 PM"; hover = date, weather, calendar; click = Notification Centre
+    "custom/clock": {
+        "exec": "~/.config/waybar/scripts/clock.sh '%a %-d %b  %-I:%M %p'",
+        "return-type": "json",
+        "interval": 5,
+        "on-click": "sleep 0.1 && swaync-client -t -sw"
+    }
+}

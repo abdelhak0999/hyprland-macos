@@ -1,0 +1,28 @@
+* {
+active-background: #34363A;
+active-foreground: #FBF4E3;
+normal-background: #000001;
+normal-foreground: #FBF4E3;
+urgent-background: #496481;
+urgent-foreground: #FBF4E3;
+
+alternate-active-background: #845321;
+alternate-active-foreground: #FBF4E3;
+alternate-normal-background: #000001;
+alternate-normal-foreground: #FBF4E3;
+alternate-urgent-background: #000001;
+alternate-urgent-foreground: #FBF4E3;
+
+selected-active-background: #34363A;
+selected-active-foreground: #FBF4E3;
+selected-normal-background: #F1E7CF;
+selected-normal-foreground: #FBF4E3;
+selected-urgent-background: #496481;
+selected-urgent-foreground: #FBF4E3;
+
+background-color: #000001;
+background: rgba(0,0,0,0.7);
+foreground: #F1E7CF;
+border-color: #34363A;
+}
+

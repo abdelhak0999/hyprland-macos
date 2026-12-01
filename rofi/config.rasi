@@ -1,0 +1,17 @@
+/* ---- 💫 https://github.com/JaKooLit 💫 ---- */
+/* Main Config 1080p */
+
+@import "~/.config/rofi/master-config.rasi" 
+
+/* ---- Configuration ---- */
+configuration {
+	font: "FiraCode Nerd Font SemiBold 12";
+}
+
+element-text {
+    font:	"FiraCode Nerd Font SemiBold 14";
+}
+
+
+/* iOS look (overrides everything above) */
+@import "~/.config/rofi/ios.rasi"

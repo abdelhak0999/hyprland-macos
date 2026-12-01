@@ -1,0 +1,4 @@
+/* Waybar layout picker — Spotlight look */
+@import "~/.config/rofi/config-waybar-style.rasi"
+
+entry { placeholder: "Choose Waybar Layout"; }

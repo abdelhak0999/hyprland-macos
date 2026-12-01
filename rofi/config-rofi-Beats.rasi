@@ -1,0 +1,5 @@
+/* Music stations — Spotlight look */
+@import "~/.config/rofi/config-compact.rasi"
+
+entry    { placeholder: "Choose Media or Station"; }
+listview { lines: 6; }

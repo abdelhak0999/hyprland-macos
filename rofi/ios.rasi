@@ -1,0 +1,135 @@
+/* iOS Spotlight-style theme. Imported last by config.rasi, so it overrides master-config.
+   Frosted glass comes from Hyprland (layerrule blur on namespace "rofi"). */
+
+configuration {
+    font:                   "Inter Medium 12";
+    display-window:         "Windows";
+}
+
+@import "~/.config/rofi/colors.rasi"
+
+* {
+    background-color:       transparent;
+    text-color:             @text;
+}
+
+window {
+    width:                  640px;
+    border:                 1px;
+    border-color:           @edge;
+    border-radius:          22px;
+    background-color:       @glass;
+    padding:                0;
+}
+
+mainbox {
+    padding:                14px;
+    spacing:                10px;
+    children:               [ "inputbar", "listbox" ];
+}
+
+inputbar {
+    padding:                11px 14px;
+    margin:                 0;
+    spacing:                10px;
+    border-radius:          14px;
+    background-color:       @field;
+    background-image:       linear-gradient(#00000000, #00000000);
+    children:               [ "textbox-search", "entry", "mode-switcher" ];
+}
+
+textbox-search {
+    expand:                 false;
+    str:                    "󰍉";
+    font:                   "JetBrainsMono Nerd Font 13";
+    text-color:             @text2;
+    vertical-align:         0.5;
+}
+
+entry {
+    expand:                 true;
+    width:                  0;
+    padding:                0;
+    border-radius:          0;
+    background-color:       transparent;
+    text-color:             @text;
+    placeholder:            "Search";
+    placeholder-color:      @text2;
+    vertical-align:         0.5;
+    font:                   "Inter Medium 14";
+}
+
+mode-switcher {
+    spacing:                6px;
+}
+button {
+    expand:                 false;
+    width:                  0;
+    padding:                4px 12px;
+    border-radius:          999px;
+    background-color:       @field;
+    text-color:             @text2;
+    font:                   "Inter Medium 10.5";
+}
+button selected {
+    background-color:       @blue;
+    text-color:             @sel-text;
+}
+
+listbox {
+    padding:                0;
+    spacing:                8px;
+    children:               [ "message", "listview" ];
+}
+
+listview {
+    columns:                1;
+    lines:                  7;
+    spacing:                2px;
+    scrollbar:              false;
+    fixed-height:           false;
+    border:                 0;
+}
+
+element {
+    padding:                8px 10px;
+    spacing:                12px;
+    border-radius:          11px;
+    background-color:       transparent;
+}
+element normal.normal,
+element alternate.normal,
+element normal.active,
+element alternate.active,
+element normal.urgent,
+element alternate.urgent {
+    background-color:       transparent;
+    text-color:             @text;
+}
+element selected.normal,
+element selected.active,
+element selected.urgent {
+    background-color:       @blue;
+    text-color:             @sel-text;
+}
+
+element-icon {
+    size:                   30px;
+}
+element-text {
+    font:                   "Inter Medium 12.5";
+    vertical-align:         0.5;
+}
+
+textbox {
+    padding:                10px 12px;
+    border-radius:          12px;
+    background-color:       @field;
+    text-color:             @text;
+}
+error-message {
+    padding:                12px;
+    border-radius:          14px;
+    background-color:       @glass;
+    text-color:             @text;
+}

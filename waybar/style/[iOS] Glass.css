@@ -1,0 +1,154 @@
+/* iOS-style: frosted glass pills, Dynamic Island, iOS system colours.
+   Blur behind the pills comes from Hyprland (layerrule on namespace "waybar"). */
+
+@define-color glass    rgba(28, 28, 32, 0.55);
+@define-color glassHi  rgba(255, 255, 255, 0.10);
+@define-color edge     rgba(255, 255, 255, 0.08);
+@define-color island   rgba(0, 0, 0, 0.92);
+@define-color text     #ffffff;
+@define-color text2    rgba(255, 255, 255, 0.55);
+@define-color blue     #0a84ff;
+@define-color green    #30d158;
+@define-color orange   #ff9f0a;
+@define-color red      #ff453a;
+@define-color purple   #bf5af2;
+
+* {
+    font-family: "Inter", "JetBrainsMono Nerd Font";
+    font-size: 13.5px;
+    font-weight: 500;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+window#waybar {
+    background: transparent;
+    color: @text;
+}
+
+/* ---- The three floating pills ---- */
+.modules-left,
+.modules-right {
+    background: @glass;
+    border: 1px solid @edge;
+    border-radius: 999px;
+    padding: 0 6px;
+}
+.modules-center {
+    background: @island;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 999px;
+    padding: 0 14px;
+}
+
+/* ---- Time (left) ---- */
+#custom-clock {
+    font-family: "Inter Display", "Inter";
+    font-size: 15px;
+    font-weight: 600;
+    padding: 0 12px;
+    letter-spacing: 0.2px;
+}
+
+/* ---- Dynamic Island page dots ---- */
+#workspaces {
+    padding: 0;
+}
+#workspaces button,
+#workspaces button label {
+    font-size: 0;          /* empty label must not stretch the dot */
+    min-height: 0;
+    padding: 0;
+}
+#workspaces button {
+    min-width: 7px;
+    min-height: 7px;
+    margin: 13px 3px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.30);
+    transition: all 350ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+#workspaces button:hover {
+    background: rgba(255, 255, 255, 0.60);
+}
+#workspaces button.visible {
+    min-width: 24px;
+    background: rgba(255, 255, 255, 0.55);
+}
+#workspaces button.active {
+    min-width: 24px;
+    background: @text;
+}
+#workspaces button.urgent {
+    background: @red;
+}
+
+/* ---- Status icons (right) ---- */
+#tray,
+#custom-stats,
+#idle_inhibitor,
+#bluetooth,
+#pulseaudio,
+#battery,
+#custom-swaync,
+#custom-power {
+    padding: 0 9px;
+    margin: 4px 0;
+    border-radius: 999px;
+    color: @text;
+    transition: all 250ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+#custom-stats:hover,
+#idle_inhibitor:hover,
+#bluetooth:hover,
+#pulseaudio:hover,
+#battery:hover,
+#custom-swaync:hover,
+#custom-power:hover {
+    background: @glassHi;
+}
+
+#battery {
+    font-weight: 600;
+}
+#battery.charging,
+#battery.plugged                 { color: @green; }
+#battery.warning:not(.charging)  { color: @orange; }
+#battery.critical:not(.charging) { color: @red; }
+
+#custom-stats.hot              { color: @orange; }
+#idle_inhibitor.deactivated    { color: @text2; }
+#idle_inhibitor.activated      { color: @orange; }
+#bluetooth.off,
+#bluetooth.disabled            { color: @text2; }
+#bluetooth.connected           { color: @blue; }
+#pulseaudio.muted              { color: @text2; }
+#custom-swaync.notification,
+#custom-swaync.inhibited-notification { color: @blue; }
+#custom-swaync.dnd-none,
+#custom-swaync.dnd-notification,
+#custom-swaync.dnd-inhibited-none,
+#custom-swaync.dnd-inhibited-notification { color: @purple; }
+
+#custom-power:hover {
+    color: @red;
+}
+
+#tray > .needs-attention {
+    color: @red;
+}
+
+/* ---- Tooltips ---- */
+tooltip {
+    background: rgba(30, 30, 34, 0.94);
+    border: 1px solid @edge;
+    border-radius: 14px;
+}
+tooltip label {
+    color: @text;
+    padding: 6px 8px;
+}

@@ -1,0 +1,7 @@
+/* Waybar style picker — Spotlight look */
+@import "~/.config/rofi/config.rasi"
+
+entry { placeholder: "Choose Waybar Style"; }
+inputbar {
+  children: [ "textbox-search", "entry" ];
+}

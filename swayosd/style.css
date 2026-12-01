@@ -1,0 +1,33 @@
+/* macOS-style HUD: small frosted pill under the menu bar, icon + thin level bar */
+window#osd {
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(36, 36, 40, 0.78);
+    padding: 10px 16px;
+}
+#container {
+    margin: 0;
+}
+image, label {
+    color: #ffffff;
+    font-family: "Inter";
+    font-size: 13px;
+    min-width: 22px;
+}
+progressbar {
+    min-width: 180px;
+    min-height: 6px;
+    margin: 0 4px;
+}
+progressbar trough {
+    min-height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.22);
+    border: none;
+}
+progressbar progress {
+    min-height: 6px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: none;
+}

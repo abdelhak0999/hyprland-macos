@@ -1,0 +1,168 @@
+/* iOS/macOS-style notifications & control center for swaync 0.12 (GTK4).
+   Builds on the stock stylesheet and only overrides the look.
+   Colours: appearance/current.css (-> light.css or dark.css, switched by Appearance.sh).
+   Frosted glass comes from Hyprland layerrules (swaync-* namespaces). */
+
+@import url("file:///etc/xdg/swaync/style.css");
+@import url("file:///home/abdelhak/.config/swaync/appearance/current.css");
+
+:root {
+  --notification-icon-size: 40px;
+  --border-radius: 20px;
+  --font-size-body: 13.5px;
+  --font-size-summary: 14px;
+  --notification-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  --hover-transition: background 250ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+* {
+  font-family: "Inter", "JetBrainsMono Nerd Font";
+}
+
+/* ---- Notification cards ---- */
+.notification-row .notification-background .notification {
+  border-radius: 20px;
+  border: 1px solid var(--noti-border-color);
+}
+.notification-row .notification-background .notification.critical {
+  border: 1px solid var(--red);
+}
+.notification-row .notification-background .notification .notification-default-action {
+  border-radius: 20px;
+  padding: 10px 12px;
+}
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .summary {
+  font-weight: 600;
+}
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .time {
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+}
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .body {
+  color: var(--text-body);
+  font-weight: 400;
+}
+.notification-row .notification-background .notification .notification-default-action .notification-content .image {
+  border-radius: 10px;
+}
+.notification-row .notification-background .notification .notification-action > button {
+  border-radius: 14px;
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.close-button {
+  border-radius: 999px;
+}
+
+/* ---- Control center (glass sheet) ---- */
+.control-center {
+  border-radius: 26px;
+  border: 1px solid var(--noti-border-color);
+  padding: 6px;
+}
+
+.widget {
+  border-radius: 18px;
+}
+
+.widget-title > label {
+  font-size: 17px;
+  font-weight: 700;
+}
+.widget-title > button {
+  border-radius: 999px;
+  padding: 4px 12px;
+  background: var(--pill-bg);
+  color: var(--text-color);
+  font-weight: 600;
+  border: none;
+}
+.widget-title > button:hover {
+  background: var(--red);
+  color: #ffffff;
+}
+
+/* Do Not Disturb = macOS Focus (purple) */
+.widget-dnd {
+  background: var(--widget-bg);
+  padding: 8px 12px;
+}
+.widget-dnd label {
+  font-weight: 600;
+}
+.widget-dnd switch {
+  border-radius: 999px;
+  background: var(--switch-off);
+  border: none;
+}
+.widget-dnd switch:checked {
+  background: var(--purple);
+}
+.widget-dnd switch slider {
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Quick toggles: round tiles like Control Center */
+.widget-buttons-grid {
+  background: transparent;
+  padding: 4px;
+}
+.widget-buttons-grid flowboxchild > button {
+  min-height: 48px;
+  border-radius: 16px;
+  background: var(--tile-bg);
+  color: var(--text-color);
+  font-size: 18px;
+  border: none;
+  transition: background 250ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+.widget-buttons-grid flowboxchild > button:hover {
+  background: var(--tile-hover);
+}
+.widget-buttons-grid flowboxchild > button.toggle:checked {
+  background: var(--blue);
+  color: #ffffff;
+}
+
+/* Media card */
+.widget-mpris .widget-mpris-player {
+  border-radius: 18px;
+}
+.widget-mpris .widget-mpris-player .mpris-overlay .widget-mpris-title {
+  font-weight: 600;
+}
+
+/* Volume / brightness: thick sliders */
+.widget-volume,
+.widget-backlight,
+.widget-slider {
+  background: var(--widget-bg);
+  padding: 6px 12px;
+}
+.widget-volume scale trough,
+.widget-backlight scale trough,
+.widget-slider scale trough {
+  min-height: 22px;
+  border-radius: 999px;
+  background: var(--track);
+}
+.widget-volume scale highlight,
+.widget-backlight scale highlight,
+.widget-slider scale highlight {
+  border-radius: 999px;
+  background: var(--track-fill);
+}
+.widget-volume scale slider,
+.widget-backlight scale slider,
+.widget-slider scale slider {
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  background: transparent;
+  box-shadow: none;
+  border: none;
+}

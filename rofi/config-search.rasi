@@ -1,0 +1,9 @@
+/* Web search — Spotlight bar at the top of the screen */
+@import "~/.config/rofi/config.rasi"
+
+window  { width: 640px; y-offset: 80px; location: north; anchor: north; }
+mainbox { children: [ "inputbar" ]; }
+entry   { placeholder: "Search the Web"; }
+inputbar {
+  children: [ "textbox-search", "entry" ];
+}

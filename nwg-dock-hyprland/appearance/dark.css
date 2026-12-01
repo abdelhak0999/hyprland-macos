@@ -1,0 +1,6 @@
+@define-color dock_bg     rgba(40, 40, 46, 0.42);
+@define-color dock_border rgba(255, 255, 255, 0.14);
+@define-color hover       rgba(255, 255, 255, 0.14);
+@define-color fg          #ffffff;
+@define-color tip_bg      rgba(35, 35, 39, 0.94);
+@define-color tip_border  rgba(255, 255, 255, 0.10);

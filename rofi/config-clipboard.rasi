@@ -1,0 +1,8 @@
+/* Clipboard history — Spotlight look */
+@import "~/.config/rofi/config.rasi"
+
+entry    { placeholder: "Search Clipboard   ·   Ctrl+Del delete   ·   Alt+Del clear all"; }
+listview { columns: 1; lines: 8; }
+inputbar {
+  children: [ "textbox-search", "entry" ];
+}

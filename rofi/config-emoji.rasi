@@ -1,0 +1,8 @@
+/* Emoji picker — Spotlight look */
+@import "~/.config/rofi/config.rasi"
+
+entry    { placeholder: "Search Emoji   ·   Enter to copy"; }
+listview { columns: 1; lines: 8; }
+inputbar {
+  children: [ "textbox-search", "entry" ];
+}

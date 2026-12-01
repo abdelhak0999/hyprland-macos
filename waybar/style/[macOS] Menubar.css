@@ -1,0 +1,100 @@
+/* macOS menu bar: one full-width translucent bar, hover highlights.
+   Colours: appearance/current.css (-> light.css or dark.css, switched by Appearance.sh).
+   Blur behind it comes from Hyprland (layerrule on namespace "waybar"). */
+
+@import url("file:///home/abdelhak/.config/waybar/style/appearance/current.css");
+
+* {
+    font-family: "Inter", "JetBrainsMono Nerd Font";
+    font-size: 13px;
+    font-weight: 500;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+window#waybar {
+    background: @bar_bg;
+    color: @fg;
+}
+
+tooltip {
+    background: @tip_bg;
+    border: 1px solid @tip_border;
+    border-radius: 10px;
+}
+tooltip label {
+    color: @fg;
+    padding: 4px 6px;
+}
+
+/* Every item gets the macOS rounded hover highlight */
+#custom-logo,
+#custom-appname,
+#tray,
+#custom-stats,
+#idle_inhibitor,
+#bluetooth,
+#pulseaudio,
+#battery,
+#custom-controlcenter,
+#custom-clock {
+    padding: 0 9px;
+    margin: 3px 1px;
+    border-radius: 6px;
+    color: @fg;
+    transition: background 150ms ease-out;
+}
+
+#custom-logo:hover,
+#custom-stats:hover,
+#idle_inhibitor:hover,
+#bluetooth:hover,
+#pulseaudio:hover,
+#battery:hover,
+#custom-controlcenter:hover,
+#custom-clock:hover {
+    background: @hover;
+}
+
+/* Logo reaches the screen edge so throwing the mouse into the corner hits it (as on a Mac) */
+#custom-logo {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 15px;
+    margin: 0;
+    padding: 0 12px 0 18px;
+    border-radius: 0 6px 6px 0;
+}
+
+#custom-appname {
+    font-weight: 700;
+    padding-left: 4px;
+}
+
+#custom-clock {
+    margin-right: 8px;
+}
+
+/* States */
+#custom-stats.hot                 { color: @orange; }
+#idle_inhibitor.deactivated       { color: @fg_dim; }
+#idle_inhibitor.activated         { color: @orange; }
+#bluetooth.off,
+#bluetooth.disabled               { color: @fg_dim; }
+#pulseaudio.muted                 { color: @fg_dim; }
+#battery.charging,
+#battery.plugged                  { color: @green; }
+#battery.warning:not(.charging)   { color: @orange; }
+#battery.critical:not(.charging)  { color: @red; }
+#custom-controlcenter.notification,
+#custom-controlcenter.inhibited-notification { color: @blue; }
+#custom-controlcenter.dnd-none,
+#custom-controlcenter.dnd-notification,
+#custom-controlcenter.dnd-inhibited-none,
+#custom-controlcenter.dnd-inhibited-notification { color: @purple; }
+
+#tray > .needs-attention {
+    color: @red;
+}

@@ -1,0 +1,9 @@
+/* Compact list (config viewer, music menus) — Spotlight look */
+@import "~/.config/rofi/config.rasi"
+
+configuration { modi: "drun"; }
+entry    { placeholder: "View / Edit Hyprland Configs"; }
+listview { columns: 1; lines: 7; }
+inputbar {
+  children: [ "textbox-search", "entry" ];
+}

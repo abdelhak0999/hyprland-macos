@@ -1,0 +1,6 @@
+# macOS-style volume / brightness overlay (swayosd)
+[server]
+show_percentage = false
+max_volume = 100
+top_margin = 0.097   # ≈ 38 px: just under the menu bar (this build: y ≈ margin × screen − OSD height)
+style = "/home/abdelhak/.config/swayosd/style.css"

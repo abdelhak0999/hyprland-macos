@@ -1,0 +1,56 @@
+/* macOS-style dock: frosted glass shelf, rounded, dot under running apps.
+   Colours: appearance/current.css (light/dark, switched by Appearance.sh).
+   Blur behind it comes from Hyprland (layerrule on the dock's namespace). */
+
+@import url("file:///home/abdelhak/.config/nwg-dock-hyprland/appearance/current.css");
+
+window {
+    background: @dock_bg;
+    border: 1px solid @dock_border;
+    border-radius: 22px;
+}
+
+#box {
+    padding: 6px 8px 2px 8px;
+}
+
+button,
+image {
+    background: none;
+    border: none;
+    box-shadow: none;
+    outline: none;
+}
+
+button {
+    padding: 4px 4px 0 4px;
+    margin: 0 2px;
+    border-radius: 14px;
+    color: @fg;
+    font-family: "Inter";
+    font-size: 11px;
+    transition: background 200ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+button:hover {
+    background-color: @hover;
+}
+
+button:focus {
+    box-shadow: none;
+}
+
+/* The focused app: same dot, no underline (macOS doesn't mark it) */
+#active {
+    border: none;
+}
+
+tooltip {
+    background: @tip_bg;
+    border: 1px solid @tip_border;
+    border-radius: 8px;
+}
+tooltip label {
+    color: @fg;
+    font-family: "Inter";
+}

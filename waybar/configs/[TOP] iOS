@@ -1,0 +1,111 @@
+// ### iOS-style bar — time left, Dynamic Island with workspace dots, status right ### //
+{
+    "layer": "top",
+    "position": "top",
+    "height": 34,
+    "margin-top": 6,
+    "margin-left": 10,
+    "margin-right": 10,
+    "spacing": 0,
+    "exclusive": true,
+    "fixed-center": true,
+
+    "modules-left": ["custom/clock"],
+    "modules-center": ["hyprland/workspaces"],
+    "modules-right": [
+        "tray",
+        "custom/stats",
+        "idle_inhibitor",
+        "bluetooth",
+        "pulseaudio",
+        "battery",
+        "custom/swaync",
+        "custom/power"
+    ],
+
+    // iOS-style "8:26"; Waybar's built-in clock can't drop the leading zero
+    "custom/clock": {
+        "exec": "~/.config/waybar/scripts/clock.sh",
+        "return-type": "json",
+        "interval": 5
+    },
+
+    // Page dots: the active workspace stretches into a pill (see CSS)
+    "hyprland/workspaces": {
+        "format": "",
+        "on-click": "activate",
+        "on-scroll-up": "hyprctl dispatch workspace e+1",
+        "on-scroll-down": "hyprctl dispatch workspace e-1"
+    },
+
+    "tray": { "icon-size": 15, "spacing": 10 },
+
+    "custom/stats": {
+        "exec": "~/.config/waybar/scripts/stats.sh",
+        "return-type": "json",
+        "interval": 5,
+        "on-click": "kitty -e btop"
+    },
+
+    "idle_inhibitor": {
+        "format": "{icon}",
+        "format-icons": { "activated": "", "deactivated": "" },
+        "tooltip-format-activated": "Staying awake (click to allow sleep)",
+        "tooltip-format-deactivated": "Normal sleep (click to stay awake)"
+    },
+
+    "bluetooth": {
+        "format": "",
+        "format-disabled": "",
+        "format-off": "",
+        "format-connected": "",
+        "tooltip-format-connected": "{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}",
+        "on-click": "blueman-manager"
+    },
+
+    "pulseaudio": {
+        "format": "{icon}",
+        "format-muted": "",
+        "format-icons": { "default": ["", "", ""] },
+        "tooltip-format": "Volume {volume}%",
+        "scroll-step": 5,
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "on-click-right": "pavucontrol"
+    },
+
+    "battery": {
+        "states": { "warning": 20, "critical": 10 },
+        "format": "{capacity} {icon}",
+        "format-charging": "{capacity} ",
+        "format-plugged": "{capacity} ",
+        "format-icons": ["", "", "", "", ""],
+        "tooltip-format": "{timeTo}"
+    },
+
+    "custom/swaync": {
+        "format": "{icon}",
+        "format-icons": {
+            "notification": "",
+            "none": "",
+            "dnd-notification": "",
+            "dnd-none": "",
+            "inhibited-notification": "",
+            "inhibited-none": "",
+            "dnd-inhibited-notification": "",
+            "dnd-inhibited-none": ""
+        },
+        "return-type": "json",
+        "exec-if": "which swaync-client",
+        "exec": "swaync-client -swb",
+        "on-click": "sleep 0.1 && swaync-client -t -sw",
+        "on-click-right": "swaync-client -d -sw",
+        "escape": true
+    },
+
+    "custom/power": {
+        "format": "",
+        "tooltip-format": "Power menu",
+        "on-click": "~/.config/hypr/scripts/Wlogout.sh"
+    }
+}

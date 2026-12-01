@@ -1,0 +1,13 @@
+# macOS-style hot corners (waycorner)
+
+[mission_control]
+enter_command = [ "sh", "-c", "$HOME/.config/hypr/UserScripts/MissionControl.sh" ]
+locations = ["bottom_left"]
+size = 6
+timeout_ms = 250
+
+[show_desktop]
+enter_command = [ "sh", "-c", "$HOME/.config/hypr/UserScripts/ShowDesktop.sh" ]
+locations = ["bottom_right"]
+size = 6
+timeout_ms = 250
